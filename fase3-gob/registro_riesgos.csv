@@ -1,0 +1,11 @@
+ID,Riesgo,Hallazgo,CVSS,Probabilidad,Impacto,Nivel_inherente,Control_ISO_27001_2022,NIST_CSF,Tratamiento,Responsable,Plazo,Riesgo_residual,Estado
+R-01,Toma de control de cuenta admin por fuerza bruta,FINV-003,9.1,Alta,Alto,Critico,A.8.5 A.5.17 A.8.24,PR.AC-1 PR.AC-7 DE.CM-1,Mitigar,Equipo de plataforma,<=90 dias,Bajo,Abierto
+R-02,Suplantacion de identidad por JWT inseguro (alg=none / secreto debil),FINV-004,9.1,Alta,Alto,Critico,A.8.24 A.8.5 A.8.26,PR.AC-1 PR.DS-2,Mitigar,Equipo de plataforma,<=90 dias,Bajo,Abierto
+R-03,Compromiso de la nube por SSRF (robo de credenciales IAM),FINV-001,8.5,Media,Alto,Alto,A.8.26 A.8.22 A.8.9,PR.DS PR.AC-5 PR.PT-4,Mitigar,Equipo de plataforma/Nube,<=90 dias,Bajo,Abierto
+R-04,Fuga de secretos por bucket de objetos publico,FINV-006,7.5,Media,Alto,Alto,A.8.9 A.5.23 A.8.12,PR.DS-1 PR.IP-1,Mitigar,Equipo de nube,<=90 dias,Bajo,Abierto
+R-05,Acceso administrativo no autorizado (autorizacion rota),FINV-005,7.1,Media,Alto,Alto,A.5.15 A.8.3 A.8.2,PR.AC-4 PR.AC-6,Mitigar,Equipo de plataforma,<=90 dias,Bajo,Abierto
+R-06,Fuga masiva de datos de clientes por IDOR,FINV-002,6.5,Alta,Alto,Alto,A.8.3 A.5.15 A.8.26,PR.AC-4 PR.DS-5,Mitigar,Equipo de plataforma,<=90 dias,Medio,Abierto
+R-07,Incumplimiento regulatorio CNBV/Banxico/Ley FinTech por fuga de datos,Derivado FINV-002/006,n/a,Media,Alto,Alto,A.5.31 A.5.34 A.5.36,ID.GV-3 GV.OC,Mitigar,Gobierno/Cumplimiento,<=90 dias,Medio,Abierto
+R-08,Deteccion tardia de ataques por falta de monitoreo,Transversal,n/a,Media,Medio,Medio,A.8.15 A.8.16,DE.CM-1 DE.AE-3 RS.RP,Mitigar (SIEM Fase 2),SOC/Equipo Azul,<=90 dias,Bajo,En progreso
+R-09,Ausencia de MFA en cuentas privilegiadas,FINV-003/005,n/a,Alta,Alto,Alto,A.8.5 A.8.2,PR.AC-7,Mitigar,Equipo de plataforma,<=90 dias,Bajo,Abierto
+R-10,Secretos y hashes debiles en el ciclo de desarrollo,FINV-004/006,n/a,Media,Medio,Medio,A.8.24 A.8.28 A.8.31,PR.DS-2 PR.IP-2,Mitigar,Equipo de desarrollo,<=180 dias,Bajo,Abierto
