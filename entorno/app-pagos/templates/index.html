@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finvia · Portal de clientes (staging)</title>
+<style>
+  :root { --azul:#0b3d91; --gris:#f4f6fb; }
+  * { box-sizing:border-box; font-family:system-ui,Segoe UI,Roboto,sans-serif; }
+  body { margin:0; background:var(--gris); color:#1a1a2e; }
+  .barra { background:var(--azul); color:#fff; padding:14px 22px; font-weight:600; }
+  .etq { background:#ffefc2; color:#7a5b00; padding:6px 22px; font-size:13px; }
+  .caja { max-width:360px; margin:60px auto; background:#fff; padding:28px;
+          border-radius:12px; box-shadow:0 6px 24px rgba(11,61,145,.12); }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.sub { color:#667; margin:0 0 20px; font-size:14px; }
+  label { display:block; font-size:13px; margin:12px 0 4px; }
+  input { width:100%; padding:10px; border:1px solid #ccd; border-radius:8px; }
+  button { width:100%; margin-top:18px; padding:11px; background:var(--azul);
+           color:#fff; border:0; border-radius:8px; font-weight:600; cursor:pointer; }
+  .msg { margin-top:14px; font-size:14px; min-height:18px; }
+  .ok { color:#1a7f37; } .err { color:#c1121f; }
+</style>
+</head>
+<body>
+  <div class="barra">Finvia · Pagos electrónicos</div>
+  <div class="etq">Entorno de STAGING — finvia-staging.internal — datos ficticios de laboratorio</div>
+  <div class="caja">
+    <h1>Acceso de clientes</h1>
+    <p class="sub">Versión de pruebas. Use las credenciales de laboratorio.</p>
+    <label>Correo</label>
+    <input id="email" type="email" value="ana.torres@cliente.finvia.mx">
+    <label>Contraseña</label>
+    <input id="password" type="password" value="Primavera2024">
+    <button onclick="entrar()">Ingresar</button>
+    <div id="msg" class="msg"></div>
+  </div>
+<script>
+async function entrar() {
+  const msg = document.getElementById('msg');
+  msg.textContent = 'Verificando...'; msg.className = 'msg';
+  const r = await fetch('/api/auth/login', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value })
+  });
+  const j = await r.json();
+  if (r.ok) {
+    localStorage.setItem('finvia_token', j.token);
+    localStorage.setItem('finvia_nombre', j.nombre);
+    msg.textContent = 'Bienvenido/a ' + j.nombre; msg.className = 'msg ok';
+    setTimeout(()=>location.href='/dashboard', 600);
+  } else {
+    msg.textContent = j.error || 'Error'; msg.className = 'msg err';
+  }
+}
+</script>
+</body>
+</html>

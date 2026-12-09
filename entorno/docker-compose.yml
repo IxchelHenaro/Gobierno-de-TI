@@ -1,0 +1,100 @@
+# =============================================================================
+# finvia-staging.internal  — Entorno de laboratorio autorizado (Equipo 10, 6CV1)
+# -----------------------------------------------------------------------------
+# Levantar:            docker compose up --build -d
+# Correr ataques:      docker compose --profile rojo run --rm atacante ./run_all.sh
+# Detección en lote:   docker compose run --rm siem python detector.py --once
+# Detección en vivo:   docker compose logs -f siem
+# Apagar y limpiar:    docker compose down -v
+#
+# Todo es ficticio y de laboratorio. No exponer fuera del entorno autorizado.
+# =============================================================================
+name: finvia-staging
+
+networks:
+  finvia:
+    driver: bridge
+
+volumes:
+  finvia-logs:      # log JSON compartido app <-> SIEM
+  finvia-data:      # base SQLite de la API de pagos
+
+services:
+  app-pagos:
+    build: ./app-pagos
+    container_name: finvia-app-pagos
+    environment:
+      JWT_SECRET: "finvia"          # VULN FINV-004a (secreto débil, a propósito)
+      WEBHOOK_TIMEOUT: "3"
+      LOG_PATH: /var/log/finvia/app.jsonl
+      DB_PATH: /data/finvia.db
+    volumes:
+      - finvia-logs:/var/log/finvia
+      - finvia-data:/data
+    ports:
+      - "8080:8080"                 # portal y API expuestos al host (pruebas)
+    networks:
+      - finvia
+    depends_on:
+      - mock-metadata
+      - mock-s3
+
+  mock-metadata:
+    build: ./mock-metadata
+    container_name: finvia-mock-metadata
+    environment:
+      LOG_PATH: /var/log/finvia/app.jsonl
+      PORT: "80"
+    volumes:
+      - finvia-logs:/var/log/finvia
+    networks:
+      finvia:
+        aliases:
+          - metadata.finvia.internal   # objetivo del SSRF (simula 169.254.169.254)
+
+  mock-s3:
+    build: ./mock-s3
+    container_name: finvia-mock-s3
+    environment:
+      LOG_PATH: /var/log/finvia/app.jsonl
+      PORT: "9000"
+    volumes:
+      - finvia-logs:/var/log/finvia
+    networks:
+      - finvia
+
+  siem:
+    build: ./siem
+    container_name: finvia-siem
+    environment:
+      LOG_PATH: /var/log/finvia/app.jsonl
+      ALERTS_PATH: /var/log/finvia/alertas.jsonl
+      BRUTE_UMBRAL: "5"
+      BRUTE_VENTANA_S: "60"
+    volumes:
+      - finvia-logs:/var/log/finvia
+    networks:
+      - finvia
+    depends_on:
+      - app-pagos
+
+  # Perfil 'rojo': caja con Python + requests para ejecutar los ataques de la Fase 1
+  # desde dentro de la red (no necesitas instalar nada en tu host).
+  atacante:
+    image: python:3.11-slim
+    container_name: finvia-atacante
+    profiles: ["rojo"]
+    working_dir: /ataques
+    environment:
+      BASE_URL: http://app-pagos:8080
+      META_URL: http://metadata.finvia.internal
+      S3_URL: http://mock-s3:9000
+    volumes:
+      - ../fase1-red/ataques:/ataques
+      - finvia-logs:/var/log/finvia
+    networks:
+      - finvia
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["pip install --quiet requests==2.32.3 && exec \"$@\"", "--"]
+    depends_on:
+      - app-pagos
