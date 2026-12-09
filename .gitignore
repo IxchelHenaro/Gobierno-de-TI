@@ -1,0 +1,19 @@
+# Artefactos de ejecución (se regeneran)
+__pycache__/
+*.pyc
+.env
+*.db
+/entorno/**/data/
+# Logs en vivo (no versionar ruido de ejecución)
+app.jsonl
+alertas.jsonl
+# Entornos virtuales locales
+.venv/
+venv/
+# Paquete transitorio de transferencia (se puede borrar)
+finvia_bundle.tar.gz
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
