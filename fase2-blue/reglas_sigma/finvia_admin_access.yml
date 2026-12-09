@@ -1,0 +1,31 @@
+title: Acceso a export administrativo Finvia
+id: finvia_admin_access
+status: experimental
+description: >
+  Detecta accesos autorizados al endpoint administrativo /api/admin/export.
+  Debe correlacionarse con finvia_jwt_tampering: un acceso admin precedido de un
+  JWT alg=none indica escalada de privilegios. Corresponde a FINV-005.
+references:
+  - fase1-red/hallazgos/FINV-005_authz_admin.md
+  - https://attack.mitre.org/techniques/T1078/
+author: Equipo 10 - 6CV1 (Flores Michi Santiago Sebastian)
+date: 2026/11/01
+logsource:
+  product: finvia
+  service: app-pagos
+detection:
+  selection:
+    event: acceso_admin
+    autorizado: true
+  condition: selection
+fields:
+  - src_ip
+  - actor_sub
+  - rol_presentado
+falsepositives:
+  - Personal de soporte autorizado operando desde IP/horario conocidos.
+level: high
+tags:
+  - attack.privilege_escalation
+  - attack.t1078
+  - attack.t1548

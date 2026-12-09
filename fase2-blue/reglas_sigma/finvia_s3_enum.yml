@@ -1,0 +1,29 @@
+title: Listado anonimo del bucket finvia-staging-assets
+id: finvia_s3_enum
+status: experimental
+description: >
+  Detecta operaciones de listado del bucket de objetos sin autenticacion
+  (bucket publico). Corresponde al hallazgo FINV-006.
+references:
+  - fase1-red/hallazgos/FINV-006_s3_publico.md
+  - https://attack.mitre.org/techniques/T1530/
+author: Equipo 10 - 6CV1 (Flores Michi Santiago Sebastian)
+date: 2026/11/01
+logsource:
+  product: finvia
+  service: mock-s3
+detection:
+  selection:
+    event: s3_access
+    operacion: list
+    autenticado: false
+  condition: selection
+fields:
+  - src_ip
+  - bucket
+falsepositives:
+  - Descarga de activos realmente publicos (p.ej. public/logo.svg) por el CDN.
+level: medium
+tags:
+  - attack.collection
+  - attack.t1530

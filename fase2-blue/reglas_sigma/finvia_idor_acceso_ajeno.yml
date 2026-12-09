@@ -1,0 +1,32 @@
+title: Acceso a recurso ajeno (IDOR confirmado) en API de pagos Finvia
+id: finvia_idor_acceso_ajeno
+status: experimental
+description: >
+  Detecta accesos exitosos (HTTP 200) a objetos que no pertenecen al usuario
+  autenticado (owner_match=false) en /api/usuarios/<id> y
+  /api/cuentas/<id>/transacciones. Corresponde al hallazgo FINV-002.
+references:
+  - fase1-red/hallazgos/FINV-002_idor.md
+  - https://owasp.org/Top10/A01_2021-Broken_Access_Control/
+author: Equipo 10 - 6CV1 (Flores Michi Santiago Sebastian)
+date: 2026/11/01
+logsource:
+  product: finvia
+  service: app-pagos
+detection:
+  selection:
+    event: acceso_recurso
+    owner_match: false
+    status: 200
+  condition: selection
+fields:
+  - src_ip
+  - actor_sub
+  - recurso
+  - recurso_id
+falsepositives:
+  - Cuentas de soporte con acceso delegado legitimo (deberian usar un rol explicito).
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190

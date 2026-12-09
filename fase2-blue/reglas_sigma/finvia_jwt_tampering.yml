@@ -1,0 +1,38 @@
+title: Manipulacion de JWT (alg=none / firma invalida) Finvia
+id: finvia_jwt_tampering
+status: experimental
+description: >
+  Detecta tokens forjados con alg=none aceptados por el verificador (critico) e
+  intentos de manipulacion con firma invalida. Corresponde al hallazgo FINV-004.
+references:
+  - fase1-red/hallazgos/FINV-004_jwt.md
+  - https://attack.mitre.org/techniques/T1550/
+author: Equipo 10 - 6CV1 (Flores Michi Santiago Sebastian)
+date: 2026/11/01
+logsource:
+  product: finvia
+  service: app-pagos
+detection:
+  alg_none_aceptado:
+    event: jwt_anomalia
+    anomalia: alg_none
+    resultado: aceptado
+  firma_invalida:
+    event: jwt_anomalia
+    anomalia:
+      - firma_invalida
+      - formato_invalido
+      - decode_invalido
+  condition: alg_none_aceptado or firma_invalida
+fields:
+  - src_ip
+  - path
+  - anomalia
+  - resultado
+falsepositives:
+  - Ninguno conocido; alg=none nunca deberia aceptarse en produccion.
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1550
+  - attack.defense_evasion

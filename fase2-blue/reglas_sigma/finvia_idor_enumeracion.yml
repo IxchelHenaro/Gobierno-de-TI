@@ -1,0 +1,30 @@
+title: Enumeracion secuencial de recursos ajenos (barrido IDOR) Finvia
+id: finvia_idor_enumeracion
+status: experimental
+description: >
+  Detecta el patron de barrido: un mismo actor sondea muchos identificadores de
+  recursos que no le pertenecen en una ventana corta (incluye respuestas 404).
+  Agregacion por actor_sub. Umbral por defecto: 5 recursos distintos.
+references:
+  - fase1-red/hallazgos/FINV-002_idor.md
+  - https://attack.mitre.org/techniques/T1087/
+author: Equipo 10 - 6CV1 (Flores Michi Santiago Sebastian)
+date: 2026/11/01
+logsource:
+  product: finvia
+  service: app-pagos
+detection:
+  selection:
+    event: acceso_recurso
+    owner_match: false
+  timeframe: 60s
+  condition: selection | count(recurso_id) by actor_sub >= 5
+fields:
+  - src_ip
+  - actor_sub
+falsepositives:
+  - Procesos batch autorizados que recorren recursos (deberian autenticarse como servicio).
+level: high
+tags:
+  - attack.discovery
+  - attack.t1087

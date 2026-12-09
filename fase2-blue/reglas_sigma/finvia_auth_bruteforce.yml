@@ -1,0 +1,34 @@
+title: Fuerza bruta / credential stuffing en login Finvia
+id: finvia_auth_bruteforce
+status: experimental
+description: >
+  Detecta multiples fallos de autenticacion desde una misma IP en ventana corta
+  (R-BRUTE-001) y un login exitoso inmediatamente despues de una rafaga de
+  fallos (R-BRUTE-002, posible compromiso). Corresponde al hallazgo FINV-003.
+references:
+  - fase1-red/hallazgos/FINV-003_sin_rate_limit.md
+  - https://attack.mitre.org/techniques/T1110/001/
+author: Equipo 10 - 6CV1 (Flores Michi Santiago Sebastian)
+date: 2026/11/01
+logsource:
+  product: finvia
+  service: app-pagos
+detection:
+  fallos:
+    event: auth_login
+    resultado: fallo
+  exito:
+    event: auth_login
+    resultado: exito
+  timeframe: 60s
+  condition: (fallos | count() by src_ip >= 5) or (exito after 4+ fallos by src_ip)
+fields:
+  - src_ip
+  - email
+falsepositives:
+  - Usuario legitimo que olvido su contrasena (volumen bajo, sin exito tras rafaga).
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+  - attack.t1110.004

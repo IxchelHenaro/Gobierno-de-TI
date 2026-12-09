@@ -1,0 +1,39 @@
+title: SSRF hacia metadata/servicios internos en API de pagos Finvia
+id: finvia_ssrf_metadata
+status: experimental
+description: >
+  Detecta abuso de la funcion de prueba de webhooks (/api/webhooks/probar) para
+  alcanzar destinos internos/link-local o el servicio de metadatos de instancia
+  (IMDS), y el acceso resultante a credenciales IAM. Corresponde al hallazgo
+  FINV-001 de la Fase 1.
+references:
+  - fase1-red/hallazgos/FINV-001_ssrf.md
+  - https://attack.mitre.org/techniques/T1552/005/
+author: Equipo 10 - 6CV1 (Flores Michi Santiago Sebastian)
+date: 2026/11/01
+logsource:
+  product: finvia
+  service: app-pagos
+detection:
+  ssrf_interno:
+    event: webhook_test
+    ssrf_interno: true
+  exfil_iam:
+    event: metadata_access
+    recurso: credenciales_iam
+  condition: ssrf_interno or exfil_iam
+fields:
+  - src_ip
+  - actor_sub
+  - target_host
+  - target_url
+falsepositives:
+  - Pruebas legitimas del Equipo Rojo durante el ejercicio autorizado.
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190
+  - attack.credential_access
+  - attack.t1552.005
+  - attack.collection
+  - attack.t1530
