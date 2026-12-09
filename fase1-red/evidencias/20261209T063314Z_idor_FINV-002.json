@@ -1,0 +1,147 @@
+{
+  "actor": "Ana (sub=1)",
+  "usuarios_expuestos": [
+    {
+      "api_key": "fv_live_ana_7f3a",
+      "email": "ana.torres@cliente.finvia.mx",
+      "id": 1,
+      "nombre": "Ana Torres",
+      "rol": "cliente"
+    },
+    {
+      "api_key": "fv_live_luis_9b2c",
+      "email": "luis.marin@cliente.finvia.mx",
+      "id": 2,
+      "nombre": "Luis Marin",
+      "rol": "cliente"
+    },
+    {
+      "api_key": "fv_live_carla_1d4e",
+      "email": "carla.ibanez@cliente.finvia.mx",
+      "id": 3,
+      "nombre": "Carla Ibanez",
+      "rol": "cliente"
+    },
+    {
+      "api_key": "fv_live_admin_0000",
+      "email": "soporte@finvia.mx",
+      "id": 99,
+      "nombre": "Soporte Finvia",
+      "rol": "admin"
+    }
+  ],
+  "cuentas_expuestas": [
+    {
+      "clabe": "646180111700000011",
+      "cuenta_id": 1001,
+      "moneda": "MXN",
+      "saldo": 15342.0,
+      "transacciones": [
+        {
+          "concepto": "Pago servicios",
+          "cuenta_destino": 1002,
+          "cuenta_origen": 1001,
+          "estado": "liquidado",
+          "id": 50001,
+          "monto_centavos": 25000
+        },
+        {
+          "concepto": "Deposito nomina",
+          "cuenta_destino": 1001,
+          "cuenta_origen": 1003,
+          "estado": "liquidado",
+          "id": 50003,
+          "monto_centavos": 500000
+        },
+        {
+          "concepto": "Suscripcion",
+          "cuenta_destino": 1003,
+          "cuenta_origen": 1001,
+          "estado": "pendiente",
+          "id": 50004,
+          "monto_centavos": 7800
+        }
+      ]
+    },
+    {
+      "clabe": "646180111700000022",
+      "cuenta_id": 1002,
+      "moneda": "MXN",
+      "saldo": 890.5,
+      "transacciones": [
+        {
+          "concepto": "Pago servicios",
+          "cuenta_destino": 1002,
+          "cuenta_origen": 1001,
+          "estado": "liquidado",
+          "id": 50001,
+          "monto_centavos": 25000
+        },
+        {
+          "concepto": "Reembolso",
+          "cuenta_destino": 1003,
+          "cuenta_origen": 1002,
+          "estado": "liquidado",
+          "id": 50002,
+          "monto_centavos": 12000
+        },
+        {
+          "concepto": "Transferencia",
+          "cuenta_destino": 1002,
+          "cuenta_origen": 1003,
+          "estado": "liquidado",
+          "id": 50005,
+          "monto_centavos": 999999
+        }
+      ]
+    },
+    {
+      "clabe": "646180111700000033",
+      "cuenta_id": 1003,
+      "moneda": "MXN",
+      "saldo": 42019.99,
+      "transacciones": [
+        {
+          "concepto": "Reembolso",
+          "cuenta_destino": 1003,
+          "cuenta_origen": 1002,
+          "estado": "liquidado",
+          "id": 50002,
+          "monto_centavos": 12000
+        },
+        {
+          "concepto": "Deposito nomina",
+          "cuenta_destino": 1001,
+          "cuenta_origen": 1003,
+          "estado": "liquidado",
+          "id": 50003,
+          "monto_centavos": 500000
+        },
+        {
+          "concepto": "Suscripcion",
+          "cuenta_destino": 1003,
+          "cuenta_origen": 1001,
+          "estado": "pendiente",
+          "id": 50004,
+          "monto_centavos": 7800
+        },
+        {
+          "concepto": "Transferencia",
+          "cuenta_destino": 1002,
+          "cuenta_origen": 1003,
+          "estado": "liquidado",
+          "id": 50005,
+          "monto_centavos": 999999
+        }
+      ]
+    },
+    {
+      "clabe": "646180111700009999",
+      "cuenta_id": 1099,
+      "moneda": "MXN",
+      "saldo": 1.0,
+      "transacciones": []
+    }
+  ],
+  "_capturado": "2026-12-09T06:33:14.498703+00:00"
+}

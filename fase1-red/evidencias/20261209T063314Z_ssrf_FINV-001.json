@@ -1,0 +1,19 @@
+{
+  "roles_iam": {
+    "cuerpo": "finvia-staging-role",
+    "status_code": 200
+  },
+  "credenciales_iam": {
+    "cuerpo": "{\n  \"Code\": \"Success\",\n  \"Type\": \"AWS-HMAC\",\n  \"AccessKeyId\": \"ASIA5STAGINGFINVIA00\",\n  \"SecretAccessKey\": \"wJalrXUtnFEMI/K7MDENG/bPxRfiCYLABEXAMPLEKEY\",\n  \"Token\": \"FwoGZXIvYXdzE...FICTICIO-STAGING-TOKEN...==\",\n  \"Expiration\": \"2026-12-09T12:33:00.860342+00:00\"\n}",
+    "status_code": 200
+  },
+  "bucket_listado": {
+    "cuerpo": "{\n  \"bucket\": \"finvia-staging-assets\",\n  \"objetos\": [\n    \"config/app.env\",\n    \"backups/clientes_muestra.csv\",\n    \"public/logo.svg\"\n  ]\n}",
+    "status_code": 200
+  },
+  "config_env": {
+    "cuerpo": "DB_PASSWORD=stg_Finvia_2026\nJWT_SECRET=finvia\nSTRIPE_TEST_KEY=sk_test_FICTICIO\n",
+    "status_code": 200
+  },
+  "_capturado": "2026-12-09T06:33:14.665068+00:00"
+}

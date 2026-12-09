@@ -1,0 +1,53 @@
+{
+  "objetivo": "soporte@finvia.mx",
+  "intentos": [
+    {
+      "intento": 1,
+      "password": "admin",
+      "status": 401
+    },
+    {
+      "intento": 2,
+      "password": "password",
+      "status": 401
+    },
+    {
+      "intento": 3,
+      "password": "123456",
+      "status": 401
+    },
+    {
+      "intento": 4,
+      "password": "Finvia2026",
+      "status": 401
+    },
+    {
+      "intento": 5,
+      "password": "finvia",
+      "status": 401
+    },
+    {
+      "intento": 6,
+      "password": "Admin123",
+      "status": 401
+    },
+    {
+      "intento": 7,
+      "password": "Soporte1",
+      "status": 401
+    },
+    {
+      "intento": 8,
+      "password": "Finvia123",
+      "status": 200
+    }
+  ],
+  "exito": {
+    "password": "Finvia123",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjk5LCJyb2wiOiJhZG1pbiIsImVtYWlsIjoic29wb3J0ZUBmaW52aWEubXgiLCJpYXQiOjE3OTY3OTc5OTQsImV4cCI6MTc5NjgwMTU5NH0.PSCYYPK-cDhLaoFMomNQdUIJB3VWaEtJ39ylFFLlVcI",
+    "rol": "admin"
+  },
+  "duracion_s": 0.02,
+  "bloqueo_observado": false,
+  "_capturado": "2026-12-09T06:33:14.825900+00:00"
+}

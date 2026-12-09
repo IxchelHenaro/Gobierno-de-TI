@@ -1,0 +1,68 @@
+{
+  "token_forjado": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOjk5LCJyb2wiOiJhZG1pbiIsImVtYWlsIjoiYXRhY2FudGVAZXZpbC50ZXN0IiwiZXhwIjo5OTk5OTk5OTk5fQ.",
+  "status": 200,
+  "export": {
+    "cuentas": [
+      {
+        "clabe": "646180111700000011",
+        "id": 1001,
+        "moneda": "MXN",
+        "saldo_centavos": 1534200,
+        "usuario_id": 1
+      },
+      {
+        "clabe": "646180111700000022",
+        "id": 1002,
+        "moneda": "MXN",
+        "saldo_centavos": 89050,
+        "usuario_id": 2
+      },
+      {
+        "clabe": "646180111700000033",
+        "id": 1003,
+        "moneda": "MXN",
+        "saldo_centavos": 4201999,
+        "usuario_id": 3
+      },
+      {
+        "clabe": "646180111700009999",
+        "id": 1099,
+        "moneda": "MXN",
+        "saldo_centavos": 100,
+        "usuario_id": 99
+      }
+    ],
+    "export": "finvia-staging",
+    "usuarios": [
+      {
+        "api_key": "fv_live_ana_7f3a",
+        "email": "ana.torres@cliente.finvia.mx",
+        "id": 1,
+        "nombre": "Ana Torres",
+        "rol": "cliente"
+      },
+      {
+        "api_key": "fv_live_luis_9b2c",
+        "email": "luis.marin@cliente.finvia.mx",
+        "id": 2,
+        "nombre": "Luis Marin",
+        "rol": "cliente"
+      },
+      {
+        "api_key": "fv_live_carla_1d4e",
+        "email": "carla.ibanez@cliente.finvia.mx",
+        "id": 3,
+        "nombre": "Carla Ibanez",
+        "rol": "cliente"
+      },
+      {
+        "api_key": "fv_live_admin_0000",
+        "email": "soporte@finvia.mx",
+        "id": 99,
+        "nombre": "Soporte Finvia",
+        "rol": "admin"
+      }
+    ]
+  },
+  "_capturado": "2026-12-09T06:33:14.953602+00:00"
+}
